@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoldWave & AXIO GOLD EA 测评报告 | TMGM 官方合作版</title>
+
+<!-- Google Fonts: Inter + Noto Sans SC for Chinese fallback -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --tmgm-navy: #001b4d;
+    --tmgm-navy-deep: #00081f;
+    --tmgm-navy-mid: #04153f;
+    --tmgm-navy-light: #0a2a6a;
+    --tmgm-white: #ffffff;
+    --tmgm-green: #00d96e;
+    --tmgm-green-soft: rgba(0, 217, 110, 0.5);
+    --tmgm-red: #e63946;
+    --tmgm-gold: #d4a437;
+    --text-on-dark: #e8ecf5;
+    --text-muted: #9fb0cf;
+    --text-subtle: #6c7fa3;
+    --card-bg: rgba(255, 255, 255, 0.035);
+    --card-border: rgba(255, 255, 255, 0.10);
+    --grid-line: rgba(159, 176, 207, 0.04);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--tmgm-navy-deep);
+    color: var(--text-on-dark);
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.75;
+    font-size: 16px;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* ===== Trading chart grid background ===== */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 90%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 90%);
+  }
+
+  /* Soft color wash overlay */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(0, 217, 110, 0.10), transparent 38%),
+      radial-gradient(circle at 88% 92%, rgba(230, 57, 70, 0.07), transparent 38%),
+      radial-gradient(ellipse at 50% 30%, rgba(10, 42, 106, 0.55), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  /* ===== Reveal animations ===== */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes breathGlow {
+    0%, 100% {
+      box-shadow:
+        0 0 0 0 rgba(0, 217, 110, 0.45),
+        0 8px 24px rgba(0, 217, 110, 0.25),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+    50% {
+      box-shadow:
+        0 0 0 14px rgba(0, 217, 110, 0),
+        0 8px 36px rgba(0, 217, 110, 0.55),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.30);
+    }
+  }
+
+  @keyframes scrollLine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .reveal-1 { animation-delay: 0.05s; }
+  .reveal-2 { animation-delay: 0.15s; }
+  .reveal-3 { animation-delay: 0.25s; }
+  .reveal-4 { animation-delay: 0.35s; }
+  .reveal-5 { animation-delay: 0.45s; }
+
+  section {
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.1s;
+    margin-bottom: 64px;
+  }
+
+  section:nth-of-type(2) { animation-delay: 0.18s; }
+  section:nth-of-type(3) { animation-delay: 0.26s; }
+  section:nth-of-type(4) { animation-delay: 0.34s; }
+  section:nth-of-type(5) { animation-delay: 0.42s; }
+
+  /* ===== Header / Hero ===== */
+  .hero {
+    text-align: center;
+    padding: 64px 24px 56px;
+    border-bottom: 1px solid var(--card-border);
+    margin-bottom: 56px;
+    position: relative;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 30%;
+    right: 30%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--tmgm-green), transparent);
+  }
+
+  .tmgm-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .tmgm-logo svg {
+    width: 68px;
+    height: 68px;
+    filter: drop-shadow(0 4px 12px rgba(0, 217, 110, 0.2));
+  }
+
+  .tmgm-logo .wordmark {
+    font-family: 'Inter', sans-serif;
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--tmgm-white);
+    line-height: 1;
+  }
+
+  .tmgm-logo .accent-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    background: var(--tmgm-green);
+    margin-left: 3px;
+    transform: translateY(8px);
+    box-shadow: 0 0 16px rgba(0, 217, 110, 0.6);
+  }
+
+  .tmgm-tagline {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  .partnership-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 28px 0 18px;
+    padding: 10px 22px;
+    border: 1px solid var(--tmgm-green);
+    border-radius: 24px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--tmgm-green);
+    text-transform: uppercase;
+    font-weight: 600;
+    background: rgba(0, 217, 110, 0.06);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .partnership-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--tmgm-green);
+    border-radius: 50%;
+    animation: shimmer 2s ease-in-out infinite;
+    box-shadow: 0 0 8px var(--tmgm-green);
+  }
+
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--tmgm-white);
+    margin: 18px 0 12px;
+    letter-spacing: 1.5px;
+    line-height: 1.3;
+  }
+
+  .hero .subtitle {
+    font-size: 17px;
+    color: var(--text-muted);
+    margin: 0;
+    letter-spacing: 1.5px;
+    font-weight: 300;
+  }
+
+  .hero .report-meta {
+    margin-top: 32px;
+    font-size: 12px;
+    color: var(--text-subtle);
+    letter-spacing: 4px;
+    font-weight: 500;
+    font-family: 'Inter', monospace;
+  }
+
+  /* ===== Sections ===== */
+  h2.section-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--tmgm-white);
+    padding-left: 16px;
+    margin: 0 0 28px;
+    letter-spacing: 2px;
+    position: relative;
+  }
+
+  h2.section-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 4px;
+    background: linear-gradient(180deg, var(--tmgm-green), rgba(0, 217, 110, 0.2));
+    border-radius: 2px;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--tmgm-white);
+    margin: 32px 0 14px;
+    letter-spacing: 1px;
+  }
+
+  h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--tmgm-green);
+    margin: 20px 0 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  p { margin: 12px 0; }
+
+  ul, ol {
+    padding-left: 22px;
+    margin: 12px 0;
+  }
+
+  li { margin: 6px 0; }
+
+  strong {
+    color: var(--tmgm-white);
+    font-weight: 600;
+  }
+
+  /* ===== Card with gradient border + backdrop blur ===== */
+  .card {
+    position: relative;
+    background: var(--card-bg);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    border-radius: 14px;
+    padding: 26px 30px;
+    margin: 22px 0;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.02) 50%, rgba(0, 217, 110, 0.15));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .card.featured::before {
+    background: linear-gradient(135deg, var(--tmgm-green) 0%, rgba(0, 217, 110, 0.15) 35%, rgba(255, 255, 255, 0.08) 70%);
+  }
+
+  .card.warning::before {
+    background: linear-gradient(135deg, var(--tmgm-red) 0%, rgba(230, 57, 70, 0.15) 35%, rgba(255, 255, 255, 0.08) 70%);
+  }
+
+  .card.featured {
+    background: linear-gradient(135deg, rgba(0, 217, 110, 0.05), rgba(0, 27, 77, 0.3));
+  }
+
+  .card.warning {
+    background: linear-gradient(135deg, rgba(230, 57, 70, 0.04), rgba(0, 27, 77, 0.3));
+  }
+
+  /* ===== Partnership Highlight Block ===== */
+  .partnership-block {
+    position: relative;
+    background: linear-gradient(135deg, var(--tmgm-navy-light) 0%, var(--tmgm-navy-deep) 100%);
+    border-radius: 18px;
+    padding: 36px;
+    margin: 32px 0;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .partnership-block::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--tmgm-green), rgba(0, 217, 110, 0.2) 40%, rgba(212, 164, 55, 0.3) 70%, var(--tmgm-green));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .partnership-block::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(0, 217, 110, 0.18), transparent 60%);
+    pointer-events: none;
+  }
+
+  .partnership-block h3 {
+    color: var(--tmgm-green);
+    font-size: 22px;
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: 1.5px;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 26px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .benefit-item {
+    position: relative;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .benefit-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--tmgm-green);
+  }
+
+  .benefit-item .label {
+    color: var(--tmgm-green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Inter', monospace;
+  }
+
+  .benefit-item .value {
+    color: var(--tmgm-white);
+    font-size: 24px;
+    font-weight: 800;
+    margin: 10px 0;
+    letter-spacing: 1px;
+  }
+
+  .benefit-item .desc {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  /* ===== CTA Button with breathing glow ===== */
+  .cta-btn {
+    display: inline-block;
+    position: relative;
+    background: linear-gradient(135deg, var(--tmgm-green) 0%, #00b85e 100%);
+    color: var(--tmgm-navy-deep);
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    padding: 16px 38px;
+    border-radius: 10px;
+    text-decoration: none;
+    margin-top: 22px;
+    letter-spacing: 1.5px;
+    font-size: 15px;
+    animation: breathGlow 2.8s ease-in-out infinite;
+    transition: transform 0.3s ease;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .cta-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: scrollLine 3s ease-in-out infinite;
+    animation-delay: 1s;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+  }
+
+  .cta-link {
+    word-break: break-all;
+    color: var(--tmgm-green);
+    font-size: 13px;
+    margin-top: 14px;
+    display: block;
+    font-family: 'Inter', monospace;
+    opacity: 0.85;
+    letter-spacing: 0.5px;
+  }
+
+  .cta-link:hover { opacity: 1; }
+
+  /* ===== Pricing Display ===== */
+  .pricing-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin: 22px 0;
+  }
+
+  .price-card {
+    position: relative;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+    border: 1px solid transparent;
+  }
+
+  .price-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(0, 217, 110, 0.6), rgba(255, 255, 255, 0.05) 50%, rgba(212, 164, 55, 0.3));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .price-card .name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--tmgm-white);
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .price-card .original {
+    text-decoration: line-through;
+    color: var(--text-subtle);
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .price-card .discount {
+    color: var(--tmgm-green);
+    font-size: 36px;
+    font-weight: 900;
+    margin: 8px 0;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 1px;
+    text-shadow: 0 0 24px rgba(0, 217, 110, 0.3);
+  }
+
+  .price-card .savings {
+    color: var(--tmgm-red);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .price-card .note {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  /* ===== Comparison Cards (replaces table) ===== */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 28px 0;
+  }
+
+  .compare-card {
+    position: relative;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.25));
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid transparent;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .compare-card:hover { transform: translateY(-4px); }
+
+  .compare-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(0, 217, 110, 0.5), rgba(255, 255, 255, 0.08) 50%, rgba(0, 217, 110, 0.15));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .compare-card.right::before {
+    background: linear-gradient(135deg, rgba(212, 164, 55, 0.5), rgba(255, 255, 255, 0.08) 50%, rgba(212, 164, 55, 0.15));
+  }
+
+  .compare-card .tag {
+    display: inline-block;
+    font-family: 'Inter', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--tmgm-green);
+    padding: 4px 10px;
+    background: rgba(0, 217, 110, 0.08);
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+
+  .compare-card.right .tag {
+    color: var(--tmgm-gold);
+    background: rgba(212, 164, 55, 0.08);
+  }
+
+  .compare-card h3 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    letter-spacing: 1px;
+  }
+
+  .compare-card .sub {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+    letter-spacing: 0.5px;
+  }
+
+  .compare-card .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--card-border);
+    font-size: 14px;
+  }
+
+  .compare-card .row:last-of-type { border-bottom: none; }
+
+  .compare-card .row .k {
+    color: var(--text-subtle);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    flex-shrink: 0;
+    padding-top: 2px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .compare-card .row .v {
+    color: var(--tmgm-white);
+    font-size: 14px;
+    text-align: right;
+    font-weight: 500;
+  }
+
+  .compare-shared {
+    margin-top: 8px;
+    padding: 20px;
+    text-align: center;
+    background: rgba(0, 217, 110, 0.04);
+    border-radius: 12px;
+    border: 1px dashed rgba(0, 217, 110, 0.25);
+  }
+
+  .compare-shared .label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--tmgm-green);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .compare-shared .content {
+    color: var(--text-on-dark);
+    font-size: 14px;
+  }
+
+  /* ===== Table (still used for run-parameters) ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: rgba(255, 255, 255, 0.025);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+  }
+
+  th, td {
+    padding: 14px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--card-border);
+    font-size: 14px;
+  }
+
+  th {
+    background: rgba(0, 217, 110, 0.06);
+    color: var(--tmgm-green);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(0, 217, 110, 0.3);
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+  /* ===== Quote ===== */
+  blockquote {
+    border-left: 3px solid var(--tmgm-green);
+    padding: 18px 24px;
+    margin: 24px 0;
+    background: rgba(0, 217, 110, 0.04);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--tmgm-white);
+    border-radius: 0 10px 10px 0;
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center;
+    padding: 48px 20px 24px;
+    border-top: 1px solid var(--card-border);
+    color: var(--text-subtle);
+    font-size: 13px;
+    margin-top: 64px;
+    position: relative;
+  }
+
+  .footer::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 35%;
+    right: 35%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--tmgm-green), transparent);
+  }
+
+  .footer .disclaimer {
+    max-width: 720px;
+    margin: 0 auto;
+    line-height: 1.8;
+    font-size: 12px;
+  }
+
+  .accent-line {
+    display: inline-block;
+    width: 32px;
+    height: 2px;
+    background: var(--tmgm-green);
+    margin: 0 10px;
+    vertical-align: middle;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 720px) {
+    .container { padding: 28px 16px 60px; }
+    .hero h1 { font-size: 28px; }
+    .tmgm-logo .wordmark { font-size: 36px; }
+    .benefits-grid,
+    .pricing-row,
+    .compare-grid { grid-template-columns: 1fr; }
+    h2.section-title { font-size: 22px; }
+    .partnership-block { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="tmgm-logo reveal reveal-1">
+      <div>
+        <div class="wordmark">TMGM<span class="accent-dot"></span></div>
+        <div class="tmgm-tagline">TRADE THE WORLD</div>
+      </div>
+    </div>
+
+    <div class="partnership-badge reveal reveal-2">Official Partnership · 官方合作活动</div>
+
+    <h1 class="reveal reveal-3">GoldWave &amp; AXIO GOLD<br>EA 测评报告</h1>
+    <p class="subtitle reveal reveal-4">AI 自适应型 × 市场结构型 · 双系统结构性测评</p>
+
+    <div class="report-meta reveal reveal-5">CONFIDENTIAL · INSTITUTIONAL REPORT · 2026 EDITION</div>
+  </header>
+
+  <!-- ===== 一、报告导读 ===== -->
+  <section>
+    <h2 class="section-title">一、报告导读与说明</h2>
+    <p>本报告是对两款由本团队合作代理研发的 XAUUSD（黄金）专用自动交易系统——<strong>GoldWave（AI 自适应型）</strong> 与 <strong>AXIO GOLD（市场结构型）</strong>——进行结构性介绍与对比分析。</p>
+
+    <p>这两套 EA 均经过在 <strong>TMGM 平台</strong>的真实测试，从执行延迟、点差成本与滑点表现等维度均获得了较为稳定的结果。基于这次测试中的良好执行表现，目前与 <strong>TMGM 官方</strong>达成合作活动，为新开户并使用本团队 EA 的客户提供专属优惠（详见第六章）。</p>
+
+    <p>本报告不属于收益承诺，亦不构成投资建议。其核心目的是帮助交易者理解：</p>
+    <ul>
+      <li>两套 EA 的逻辑差异与设计哲学</li>
+      <li>它们在 TMGM 平台执行环境下表现稳定的原因</li>
+      <li>长期主义视角下的稳健收益预期与风险结构</li>
+    </ul>
+  </section>
+
+  <!-- ===== 二、开发者背景 ===== -->
+  <section>
+    <h2 class="section-title">二、开发者背景说明</h2>
+    <p>两套 EA 由同一位拥有 <strong>16 年以上</strong>真实交易经验的 MetaTrader EA 与指标开发者主导研发。开发理念聚焦于：</p>
+    <ul>
+      <li>拒绝短线爆发式包装</li>
+      <li>拒绝过度参数堆叠</li>
+      <li>拒绝过拟合的历史曲线</li>
+      <li>专注构建逻辑稳定、风险可控、可适应不同市场环境的自动化系统</li>
+    </ul>
+    <p>两款产品分别从不同角度出发——一个偏向 <strong>"AI 自适应判断"</strong>，一个偏向 <strong>"市场结构识别"</strong>——共同体现"以稳健为前提"的开发思路。</p>
+  </section>
+
+  <!-- ===== 三、GoldWave ===== -->
+  <section>
+    <h2 class="section-title">三、产品一：GoldWave（AI 自适应型）</h2>
+
+    <h3>3.1 产品定位</h3>
+    <p>GoldWave 是一款专为 XAUUSD（黄金）设计、运行于 <strong>MT5</strong> 的自动化 EA。其核心特征是：<strong>入场逻辑不是固定的</strong>。系统采用 AI 辅助的自适应决策逻辑，对当前市场环境进行实时评估，再决定该时刻是否值得入场。</p>
+
+    <h3>3.2 核心逻辑</h3>
+    <ul>
+      <li>评估当前风险环境是否合适</li>
+      <li>评估当前行情是否值得参与</li>
+      <li>在不确定或高风险时段，保持耐心、选择等待</li>
+      <li>入场标准会随市场行为变化而动态调整，而非锁定于一套僵化规则</li>
+    </ul>
+
+    <h3>3.3 风险管理特性</h3>
+    <div class="card">
+      <ul style="margin:0;">
+        <li>不使用马丁（No Martingale）</li>
+        <li>不使用网格（No Grid）</li>
+        <li>不使用加码摊平（No Averaging Down）</li>
+        <li>每笔交易均为独立决策，配合明确的风控规则</li>
+        <li>存在固定止损，作为极端行情下的最后防线</li>
+        <li>正常情况下由 EA 逻辑提前管理出场</li>
+      </ul>
+    </div>
+
+    <h3>3.4 交易频率哲学</h3>
+    <p>市场每天都在波动，但并非每天都值得交易。GoldWave 优先考虑<strong>"行情质量"</strong>而非"交易频率"。这种克制是控制回撤、维持长期稳定性的关键。</p>
+
+    <h3>3.5 关于回测与实盘</h3>
+    <p>GoldWave 使用新闻过滤与动态风控逻辑，部分功能依赖 WebRequest，<strong>策略测试器无法完整复现</strong>。因此：</p>
+    <ul>
+      <li>传统回测无法还原实盘行为</li>
+      <li>不以"高度优化的回测曲线"作为系统可靠性证明</li>
+      <li>真正具备参考价值的是长期、真实的实盘表现</li>
+    </ul>
+
+    <h3>3.6 推荐运行参数</h3>
+    <table>
+      <tr><th>项目</th><th>建议</th></tr>
+      <tr><td>运行平台</td><td>MT5</td></tr>
+      <tr><td>时间框架</td><td>M1（用于监控颗粒度，非提高频率）</td></tr>
+      <tr><td>适用品种</td><td>仅限 XAUUSD（黄金）</td></tr>
+      <tr><td>最低建议入金</td><td>USD 500</td></tr>
+    </table>
+
+    <h3>3.7 售价与未来调整说明</h3>
+    <div class="card featured">
+      <p style="margin-top:0;"><strong>当前阶段价：USD 999</strong></p>
+      <p>本 EA 目前为<strong>早期阶段定价</strong>。未来将根据销售进度与维护阶段进行价格调整，<strong>预计每阶段上涨约 USD 100</strong>，今年内目标价位上限为 <strong>USD 1899</strong>。</p>
+    </div>
+  </section>
+
+  <!-- ===== 四、AXIO GOLD ===== -->
+  <section>
+    <h2 class="section-title">四、产品二：AXIO GOLD（市场结构型）</h2>
+
+    <h3>4.1 产品定位</h3>
+    <p>AXIO GOLD EA 是一套专为 XAUUSD（黄金）打造、运行于 <strong>MT5</strong> 的自动化交易系统。其核心逻辑与多数传统黄金 EA 不同：</p>
+    <ul>
+      <li>不是简单的突破系统</li>
+      <li>不依赖静态指标触发</li>
+      <li>不使用僵化的 Buy Stop / Sell Stop 摆单逻辑</li>
+    </ul>
+
+    <h3>4.2 核心逻辑</h3>
+    <p>AXIO GOLD 更关注：</p>
+    <ul>
+      <li><strong>市场结构</strong>（Market Structure）</li>
+      <li><strong>支撑与阻力区域</strong></li>
+      <li><strong>价格反应的强度与质量</strong></li>
+      <li><strong>当前市场环境是否适合参与</strong></li>
+    </ul>
+    <p>系统会在出手前评估行情是否"有意义"，而非"只要技术信号出现就交易"，呈现出更高的选择性与结构感知能力。</p>
+
+    <h3>4.3 风险管理特性</h3>
+    <div class="card">
+      <ul style="margin:0;">
+        <li>不使用马丁</li>
+        <li>不使用危险的网格扩张</li>
+        <li>不使用亏损摊平</li>
+        <li>每笔交易视为独立决策</li>
+        <li>风控参数清晰、出场逻辑由系统全程管理</li>
+      </ul>
+    </div>
+
+    <h3>4.4 交易频率哲学</h3>
+    <p>市场每天波动，但并非每次波动都值得参与。AXIO GOLD 信奉<strong>"质量优先于数量"</strong>，在不利或不清晰的行情中选择等待。这种选择性可以减少不必要的暴露，对长期稳定性有正面贡献。</p>
+
+    <h3>4.5 关于回测与实盘</h3>
+    <p>AXIO GOLD 采用自适应逻辑与市场环境过滤机制，部分判断依赖于实时市场状况，传统回测难以完整复现。因此：</p>
+    <ul>
+      <li>优化的历史曲线不应作为主要可靠性证据</li>
+      <li>真正具备参考价值的是前向表现与真实市场下的长期行为</li>
+    </ul>
+
+    <h3>4.6 推荐运行参数</h3>
+    <table>
+      <tr><th>项目</th><th>建议</th></tr>
+      <tr><td>运行平台</td><td>MT5</td></tr>
+      <tr><td>时间框架</td><td>M1（用于执行颗粒度，非高频化）</td></tr>
+      <tr><td>适用品种</td><td>仅限 XAUUSD（黄金）</td></tr>
+    </table>
+
+    <h3>4.7 售价与未来调整说明</h3>
+    <div class="card featured">
+      <p style="margin-top:0;"><strong>当前阶段价：USD 699</strong></p>
+      <p>本 EA 目前为<strong>早期阶段定价</strong>。未来将根据销售进度与维护阶段进行价格调整，<strong>预计每阶段上涨约 USD 100</strong>，目标价位上限为 <strong>USD 5999</strong>。</p>
+    </div>
+  </section>
+
+  <!-- ===== 五、对比卡片 ===== -->
+  <section>
+    <h2 class="section-title">五、两套 EA 的核心差异对比</h2>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <span class="tag">SYSTEM · 01</span>
+        <h3>GoldWave</h3>
+        <p class="sub">AI 自适应型 · AI-Assisted Adaptive</p>
+
+        <div class="row">
+          <span class="k">入场逻辑</span>
+          <span class="v">AI 辅助的<br>动态环境评估</span>
+        </div>
+        <div class="row">
+          <span class="k">决策风格</span>
+          <span class="v">适应性 / 上下文判断</span>
+        </div>
+        <div class="row">
+          <span class="k">过滤机制</span>
+          <span class="v">风险环境 +<br>新闻过滤（WebRequest）</span>
+        </div>
+        <div class="row">
+          <span class="k">支持平台</span>
+          <span class="v">MT5</span>
+        </div>
+        <div class="row">
+          <span class="k">推荐周期</span>
+          <span class="v">M1</span>
+        </div>
+        <div class="row">
+          <span class="k">定位关键词</span>
+          <span class="v">情绪 · 环境 · 守门员</span>
+        </div>
+      </div>
+
+      <div class="compare-card right">
+        <span class="tag">SYSTEM · 02</span>
+        <h3>AXIO GOLD</h3>
+        <p class="sub">市场结构型 · Market Structure</p>
+
+        <div class="row">
+          <span class="k">入场逻辑</span>
+          <span class="v">市场结构 +<br>关键区域反应</span>
+        </div>
+        <div class="row">
+          <span class="k">决策风格</span>
+          <span class="v">选择性 / 结构识别</span>
+        </div>
+        <div class="row">
+          <span class="k">过滤机制</span>
+          <span class="v">市场结构 +<br>反应强度过滤</span>
+        </div>
+        <div class="row">
+          <span class="k">支持平台</span>
+          <span class="v">MT5</span>
+        </div>
+        <div class="row">
+          <span class="k">推荐周期</span>
+          <span class="v">M1</span>
+        </div>
+        <div class="row">
+          <span class="k">定位关键词</span>
+          <span class="v">结构 · 反应 · 操盘手</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="compare-shared">
+      <div class="label">共同特征 · Shared Principles</div>
+      <div class="content">仅适用于 XAUUSD（黄金） · 不使用马丁 / 网格 / 摊平 · 长期稳健 · 纪律化执行</div>
+    </div>
+
+    <blockquote>GoldWave 更像是一位"会观察情绪与环境的 AI 守门员"，<br>AXIO GOLD 更像是一位"看结构、看反应、看位置的纪律型操盘手"。</blockquote>
+  </section>
+
+  <!-- ===== 六、TMGM 合作 ===== -->
+  <section>
+    <h2 class="section-title">六、TMGM 官方合作活动专属优惠</h2>
+
+    <div class="partnership-block">
+      <h3>双重福利 · 仅限 TMGM 新开户客户</h3>
+      <p>基于两套 EA 在 TMGM 平台测试中的稳定表现，本团队与 <strong>TMGM 官方</strong>达成合作。凡通过下方链接在 TMGM 完成开户并运行本团队 EA 的客户，可享有以下专属优惠：</p>
+
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <div class="label">BENEFIT · 01 · EA Discount</div>
+          <div class="value">USD 300 OFF</div>
+          <div class="desc">在 TMGM 完成开户并运行本团队任一 EA，立即享有 <strong>USD 300</strong> 折扣。</div>
+        </div>
+        <div class="benefit-item">
+          <div class="label">BENEFIT · 02 · Free NY VPS</div>
+          <div class="value">NY VPS · FREE</div>
+          <div class="desc">在 TMGM 入金<strong>超过 USD 3000</strong>，享有<strong>纽约伺服器免费 Forex VPS</strong>，确保 EA 7×24 稳定运行。</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:36px;">折扣后实付价格</h3>
+      <div class="pricing-row">
+        <div class="price-card">
+          <div class="name">GoldWave（AI 自适应型）</div>
+          <div class="original">原价 USD 999</div>
+          <div class="discount">USD 699</div>
+          <div class="savings">— SAVE USD 300 —</div>
+          <div class="note">透过 TMGM 合作链接开户专属</div>
+        </div>
+        <div class="price-card">
+          <div class="name">AXIO GOLD（市场结构型）</div>
+          <div class="original">原价 USD 699</div>
+          <div class="discount">USD 399</div>
+          <div class="savings">— SAVE USD 300 —</div>
+          <div class="note">透过 TMGM 合作链接开户专属</div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:34px;">
+        <a class="cta-btn" href="https://portal.tmgm.com/register?node=Mjg4NTQ1&language=en" target="_blank" rel="noopener">
+          立即前往 TMGM 开户 · CLAIM YOUR DISCOUNT
+        </a>
+        <a class="cta-link" href="https://portal.tmgm.com/register?node=Mjg4NTQ1&language=en" target="_blank" rel="noopener">
+          https://portal.tmgm.com/register?node=Mjg4NTQ1&amp;language=en
+        </a>
+      </div>
+
+      <p style="margin-top:26px; font-size:12px; color: var(--text-muted); letter-spacing: 0.5px;">
+        ※ 折扣仅适用于透过上方专属链接完成的 TMGM 开户。VPS 福利需达成 USD 3000 入金门槛。具体细节以最终合作条款为准。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== 七、稳定性 ===== -->
+  <section>
+    <h2 class="section-title">七、为什么这两款 EA 在 TMGM 上表现最稳定</h2>
+    <p>两套 EA 的运行表现，与平台执行环境高度相关。TMGM 在以下三个维度上为这类逻辑严谨的 EA 提供了相对稳定的执行土壤。</p>
+
+    <h3>7.1 延迟（Latency）</h3>
+    <p>EA 在 M1 时间框架运行，对实时行情高度敏感，对订单触发与服务器响应延迟有较高要求。</p>
+    <ul>
+      <li>TMGM 的服务器架构对 EA 类自动化交易友好</li>
+      <li>搭配纽约伺服器 VPS（合作活动免费提供），延迟可被压低至可控水平</li>
+      <li>较低的延迟意味着：
+        <ul>
+          <li>EA 的入场逻辑不容易因"信号已过期"而出现偏差</li>
+          <li>出场逻辑（止盈 / 止损 / 系统内部管理）更接近预期触发点</li>
+          <li>与 MQL5 实盘信号的轨迹更具一致性</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>7.2 点差成本（Spread Cost）</h3>
+    <div class="card featured">
+      <p style="margin-top:0;">两套 EA 在设计上 <strong>对点差不敏感</strong>，并不依赖极端低点差来获取盈利空间：</p>
+      <ul style="margin-bottom:0;">
+        <li>建议运行点差<strong>低于 0.4</strong>（基于黄金报价单位）</li>
+        <li>系统逻辑容忍正常市场波动下的点差扩张</li>
+        <li>入场与出场不依靠"赚最后几个点"的极限套利</li>
+        <li>因此，EA 的盈利路径不会被合理范围内的点差成本"吃掉"</li>
+      </ul>
+    </div>
+    <p>这意味着客户在 TMGM 平台运行 EA 时，<strong>无需为追求"极限低点差"而做复杂选择</strong>——只要点差处于建议范围内，系统都能按预期工作。</p>
+
+    <h3>7.3 滑点（Slippage）</h3>
+    <p>EA 的稳定性，最容易被"非预期滑点"破坏。两款 EA 在 TMGM 环境下的滑点表现具有以下特点：</p>
+    <ul>
+      <li>TMGM 的执行通道在常规行情下提供较稳定的成交质量</li>
+      <li>EA 不使用激进的市价追单逻辑，减少因急单造成的不利滑点</li>
+      <li>GoldWave 的新闻过滤机制会主动回避高滑点窗口</li>
+      <li>AXIO GOLD 的结构过滤机制，会在结构不清晰、流动性不稳定的环境下选择不参与</li>
+    </ul>
+
+    <h3>7.4 综合结论</h3>
+    <blockquote>延迟可控 + 点差不敏感（建议低于 0.4） + 滑点稳定<br>= EA 实盘行为与设计逻辑保持一致。</blockquote>
+    <p>这正是这两款 EA 在 TMGM 账户上能够呈现"接近实盘信号轨迹"的核心原因。</p>
+  </section>
+
+  <!-- ===== 八、风险提示 ===== -->
+  <section>
+    <h2 class="section-title">八、风险提示与稳健收益预期</h2>
+
+    <h3>8.1 真实风险提示</h3>
+    <div class="card warning">
+      <ul style="margin:0;">
+        <li>任何自动化交易系统都<strong>无法保证盈利</strong></li>
+        <li>历史表现<strong>不代表未来结果</strong></li>
+        <li>实盘存在回撤、连亏、震荡期，是系统正常运行的一部分</li>
+        <li>经纪商环境、点差、执行、VPS 环境差异，会造成个体结果的差别</li>
+        <li>上线前请务必在模拟账户上充分测试，并理解系统逻辑与风险特征</li>
+      </ul>
+    </div>
+
+    <h3>8.2 稳健收益预期：长期主义而非暴利</h3>
+    <p>本团队<strong>不提供</strong>以下任何承诺：每月翻倍、一夜致富、永不亏损、100% 胜率、"稳赚不赔"的神话。</p>
+
+    <p>真正合理的预期是：</p>
+    <ul>
+      <li>把交易当成<strong>"长期复利的过程"</strong>，而不是"短期翻倍的赌局"</li>
+      <li>接受"有时不交易"也是策略的一部分</li>
+      <li>接受"必要的回撤"是稳定系统的代价</li>
+      <li>目标设定在<strong>"风险调整后的长期表现"</strong>而非"绝对收益的极值"</li>
+      <li>资金保护优先于收益放大</li>
+    </ul>
+
+    <h3>8.3 适合的客户画像</h3>
+    <div class="pricing-row">
+      <div class="card" style="text-align:left;">
+        <h4 style="margin-top:0; color: var(--tmgm-green);">✓ 适合的交易者</h4>
+        <ul style="margin-bottom:0;">
+          <li>把风险控制看得比频繁交易更重要</li>
+          <li>能接受等待期与回撤期</li>
+          <li>偏好逻辑可解释、规则清晰的系统</li>
+          <li>拥有长期主义视角</li>
+          <li>愿意"经营账户"而非"赌博"</li>
+        </ul>
+      </div>
+      <div class="card" style="text-align:left;">
+        <h4 style="margin-top:0; color: var(--tmgm-red);">✗ 不适合的交易者</h4>
+        <ul style="margin-bottom:0;">
+          <li>期待短期暴利</li>
+          <li>无法接受任何回撤</li>
+          <li>喜欢频繁手动干预 EA</li>
+          <li>把"回测曲线"作为唯一信任来源</li>
+          <li>抗压能力较弱、易被短期波动影响情绪</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 九、结语 ===== -->
+  <section>
+    <h2 class="section-title">九、结语</h2>
+    <p>GoldWave 与 AXIO GOLD 不是为了追求漂亮的历史曲线而存在，而是为了在<strong>真实市场条件下、配合稳定的执行环境（如 TMGM）</strong>长期、克制、有结构地参与市场。</p>
+    <p>它们的目标不是创造短期奇迹，而是用纪律、过滤与风控，去守护账户的长期生命力。</p>
+    <blockquote>真正的稳定，从来不是"永远盈利"，<br>而是"在不确定中保持理性"。</blockquote>
+
+    <div style="text-align:center; margin-top:44px;">
+      <a class="cta-btn" href="https://portal.tmgm.com/register?node=Mjg4NTQ1&language=en" target="_blank" rel="noopener">
+        前往 TMGM 开户 · 立刻领取 USD 300 折扣
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <div class="footer">
+    <p><span class="accent-line"></span><strong style="letter-spacing:3px; color: var(--text-muted);">RISK DISCLAIMER</strong><span class="accent-line"></span></p>
+    <p class="disclaimer">
+      交易涉及风险，任何自动化交易系统均无法保证盈利。过往表现不代表未来结果。
+      本报告仅供信息参考，不构成任何投资建议或收益承诺。
+      使用前请充分理解系统逻辑与风险特征，并在模拟账户中完成测试。
+      入市需谨慎，请根据自身风险承受能力做出独立判断。
+    </p>
+    <p style="margin-top:22px; letter-spacing:1px; font-size:11px;">© 2026 · GoldWave &amp; AXIO GOLD EA · In partnership with TMGM</p>
+  </div>
+
+</div>
+
+</body>
+</html>
